@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: chess
+  datasource:
+    # Values come from the environment (.env via docker compose), never hardcoded.
+    url: jdbc:postgresql://${POSTGRES_HOST:db}:5432/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      # "validate" makes Hibernate check that entities match the schema,
+      # while Flyway is the only one allowed to change the schema.
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 60
+  ws:
+    # Browser origins allowed to open a WebSocket (comma separated).
+    allowed-origins: ${WS_ALLOWED_ORIGINS:https://localhost}
+  oauth:
+    base-url: ${APP_BASE_URL:https://localhost}
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+    ft:
+      client-id: ${FT_CLIENT_ID:}
+      client-secret: ${FT_CLIENT_SECRET:}
+  mfa:
+    encryption-key: ${MFA_ENCRYPTION_KEY}
+server:
+  port: 8080

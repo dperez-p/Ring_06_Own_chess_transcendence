@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Reusable classes built from Tailwind utilities, to avoid repeating long class lists. */
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 font-medium text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50;
+  }
+}
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+/* Makes the footer stick to the bottom even on short pages. */
+app-root {
+  @apply flex min-h-screen flex-col;
+}
+
+/* Tailwind's reset removes the default look of headings and lists,
+   so the legal pages need them back. */
+.legal h1 {
+  @apply mb-2 text-3xl font-bold;
+}
+.legal h2 {
+  @apply mt-6 mb-2 text-xl font-semibold;
+}
+.legal p {
+  @apply mb-3 leading-relaxed;
+}
+.legal ul {
+  @apply mb-3 list-disc pl-6;
+}
+
+@layer components {
+  .piece-white { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000; }
+  .piece-black { color: #111; }
+}

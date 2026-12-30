@@ -1,0 +1,4 @@
+# Ring_06_Own_chess_transcendence
+# Ring_06_Own_chess_transcendence
+# Ring_06_Own_chess_transcendence
+# Ring_06_Own_chess_transcendence
